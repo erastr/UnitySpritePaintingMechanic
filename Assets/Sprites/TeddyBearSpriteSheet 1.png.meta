@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 631d17199714c0b4992014c452e94312
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7050674159014929973
+    second: TeddyBearSpriteSheet 1_0
+  - first:
+      213: -8302321344281799012
+    second: TeddyBearSpriteSheet 1_1
+  - first:
+      213: 1414481748275726421
+    second: TeddyBearSpriteSheet 1_2
+  - first:
+      213: -3501639284003259462
+    second: TeddyBearSpriteSheet 1_3
+  - first:
+      213: -6271271143675876313
+    second: TeddyBearSpriteSheet 1_4
+  - first:
+      213: -5992106829491801273
+    second: TeddyBearSpriteSheet 1_5
+  - first:
+      213: -593782052368251161
+    second: TeddyBearSpriteSheet 1_6
+  - first:
+      213: -2747743402475255614
+    second: TeddyBearSpriteSheet 1_7
+  - first:
+      213: 5586799850481426966
+    second: TeddyBearSpriteSheet 1_8
+  - first:
+      213: -596380242794352999
+    second: TeddyBearSpriteSheet 1_9
+  - first:
+      213: -107645337221807479
+    second: TeddyBearSpriteSheet 1_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 569
+        width: 357
+        height: 455
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5366c13aac609d160800000000000000
+      internalID: 7050674159014929973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_1
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 772
+        width: 316
+        height: 252
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9690f699ba38cc80800000000000000
+      internalID: -8302321344281799012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_2
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 788
+        width: 137
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5588f33e7af31a310800000000000000
+      internalID: 1414481748275726421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_3
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 798
+        width: 135
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abbbe69af9da76fc0800000000000000
+      internalID: -3501639284003259462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_4
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 574
+        width: 220
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72caa071f18f7f8a0800000000000000
+      internalID: -6271271143675876313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_5
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 634
+        width: 176
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743f2fb0692c7dca0800000000000000
+      internalID: -5992106829491801273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_6
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 303
+        width: 249
+        height: 248
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6869e8e5672c7f0800000000000000
+      internalID: -593782052368251161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_7
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 422
+        width: 95
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c80a810fed0ed9d0800000000000000
+      internalID: -2747743402475255614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_8
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 422
+        width: 95
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612a6272ddc488d40800000000000000
+      internalID: 5586799850481426966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_9
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 374
+        width: 131
+        height: 237
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e6e25345b39b7f0800000000000000
+      internalID: -596380242794352999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TeddyBearSpriteSheet 1_10
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 373
+        width: 132
+        height: 237
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982ca29d221918ef0800000000000000
+      internalID: -107645337221807479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1526133c29104804e93aaf9d4200058e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TeddyBearSpriteSheet 1_0: 7050674159014929973
+      TeddyBearSpriteSheet 1_1: -8302321344281799012
+      TeddyBearSpriteSheet 1_10: -107645337221807479
+      TeddyBearSpriteSheet 1_2: 1414481748275726421
+      TeddyBearSpriteSheet 1_3: -3501639284003259462
+      TeddyBearSpriteSheet 1_4: -6271271143675876313
+      TeddyBearSpriteSheet 1_5: -5992106829491801273
+      TeddyBearSpriteSheet 1_6: -593782052368251161
+      TeddyBearSpriteSheet 1_7: -2747743402475255614
+      TeddyBearSpriteSheet 1_8: 5586799850481426966
+      TeddyBearSpriteSheet 1_9: -596380242794352999
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
