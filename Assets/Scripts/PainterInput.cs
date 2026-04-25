@@ -28,7 +28,6 @@ public class PainterInput : MonoBehaviour
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Touchscreen.current.position.ReadValue());
 
-        //RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
 
         RaycastHit2D[] hits = Physics2D.RaycastAll(mousePos, Vector2.zero);
 

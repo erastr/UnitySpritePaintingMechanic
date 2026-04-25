@@ -17,9 +17,11 @@ public class PaintablePart : MonoBehaviour
 
     public void UpdateTexture()
     {
+        
         spriteRenderer.GetPropertyBlock(propBlock);        
         propBlock.SetTexture("_MainTex", PaintManager.Instance.RenderTexture);
         spriteRenderer.SetPropertyBlock(propBlock);
+        
     }
 
 }

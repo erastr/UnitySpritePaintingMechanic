@@ -1255,6 +1255,10 @@ PrefabInstance:
       propertyPath: displayShader
       value: 
       objectReference: {fileID: 4800000, guid: 775c1c8c99f74534891a5e0a62523efd, type: 3}
+    - target: {fileID: 1688631674681612043, guid: 0bd97b08fd998c643a0377e4d48a2cdc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2693317300621160935, guid: 0bd97b08fd998c643a0377e4d48a2cdc, type: 3}
       propertyPath: mat
       value: 

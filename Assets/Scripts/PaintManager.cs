@@ -9,10 +9,8 @@ using UnityEngine.UI;
 
 public class PaintManager : MonoBehaviour
 {
-
     [SerializeField] private Shader painterShader;
     [SerializeField] private Texture2D originalTexture;
-
 
     [Header("Brush Settings")]
     public Color brushColor = Color.red;
@@ -27,20 +25,16 @@ public class PaintManager : MonoBehaviour
     private Material paintMat;
 
     public static PaintManager Instance;
-
     public float BrushSize => brushSize;
     public RenderTexture RenderTexture => renderTexture;
     public Texture2D OriginalTexture => originalTexture;
 
     [SerializeField] private Button saveButton;
 
-
     private void Awake()
     {
-        if (Instance == null)
-            Instance = this;
-        else if (Instance != this)
-            Destroy(this);
+        if (Instance == null) Instance = this;
+        else if (Instance != this) Destroy(this);
 
         Application.targetFrameRate = 60;
         saveButton.onClick.AddListener(Save);
@@ -49,9 +43,10 @@ public class PaintManager : MonoBehaviour
 
     private async void Initialize()
     {
-        // Create RenderTexture
-        //renderTexture = new RenderTexture(originalTexture.width, originalTexture.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-        renderTexture = new RenderTexture(originalTexture.width, originalTexture.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+
+        GraphicsFormat colorFormat = GraphicsFormat.R8G8B8A8_UNorm;
+        renderTexture = new RenderTexture(originalTexture.width, originalTexture.height, 0);
+        renderTexture.graphicsFormat = colorFormat;
         renderTexture.useMipMap = false;
         renderTexture.autoGenerateMips = false;
         renderTexture.filterMode = FilterMode.Bilinear;
@@ -62,11 +57,12 @@ public class PaintManager : MonoBehaviour
         if (loadedTexture != null)
             originalTexture = loadedTexture;
 
-        // Copy originalTexture to renderTexture
-        Graphics.Blit(originalTexture, renderTexture);
-        // CreateMaterial
-        paintMat = new Material(painterShader);
+        CommandBuffer cb = new CommandBuffer();
+        cb.Blit(originalTexture, renderTexture);
+        Graphics.ExecuteCommandBuffer(cb);
+        cb.Release();
 
+        paintMat = new Material(painterShader);
     }
 
     public void Paint(Vector2 globalUV, Rect textureRect)
@@ -88,55 +84,26 @@ public class PaintManager : MonoBehaviour
         paintMat.SetFloat("_Hardness", hardness);
         paintMat.SetColor("_ForbiddenColor", forbiddenColor);
         paintMat.SetFloat("_Tolerance", tolerance);
-
-        // YENÝ: Maske için orijinal dokuyu gönderiyoruz
         paintMat.SetTexture("_OriginalTex", originalTexture);
 
-        RenderTexture temp = RenderTexture.GetTemporary(renderTexture.width, renderTexture.height, 0, renderTexture.format);
+        RenderTexture temp = RenderTexture.GetTemporary(renderTexture.width, renderTexture.height, 0, renderTexture.graphicsFormat);
 
-        // ÖNEMLÝ: Android'de transparanlýk bozulmasýn diye Blit öncesi temp'i temizleyebiliriz
-        Graphics.Blit(renderTexture, temp, paintMat);
-        Graphics.Blit(temp, renderTexture);
-
-        RenderTexture.ReleaseTemporary(temp);
-    }
-
-    /*
-    public void Paint(Vector2 globalUV, Rect textureRect)
-    {
-        Debug.Log("Paint");
-        float tw = originalTexture.width;
-        float th = originalTexture.height;
-
-        // Calculate limits
-        Vector4 bounds = new Vector4(
-            textureRect.x / tw,
-            textureRect.y / th,
-            (textureRect.x + textureRect.width) / tw,
-            (textureRect.y + textureRect.height) / th
-        );
-
-        // Set Shader Values
-        paintMat.SetVector("_Bounds", bounds);
-        paintMat.SetVector("_Mouse", new Vector4(globalUV.x, globalUV.y, 0, 0));
-        paintMat.SetColor("_Color", brushColor);
-        paintMat.SetFloat("_BrushSize", brushSize);
-        paintMat.SetFloat("_Hardness", hardness);
-        paintMat.SetColor("_ForbiddenColor", forbiddenColor);
-        paintMat.SetFloat("_Tolerance", tolerance);
+        CommandBuffer cb = new CommandBuffer();        
+        cb.SetRenderTarget(temp);
+        cb.ClearRenderTarget(false, true, new Color(0, 0, 0, 0));
+        cb.Blit(renderTexture, temp, paintMat);
+        cb.Blit(temp, renderTexture);
         
-
-        // Draw
-        RenderTexture temp = RenderTexture.GetTemporary(renderTexture.width, renderTexture.height, 0, renderTexture.format);
-        Graphics.Blit(renderTexture, temp, paintMat);
-        Graphics.Blit(temp, renderTexture);
+        Graphics.ExecuteCommandBuffer(cb);
+        cb.Release();
+        
         RenderTexture.ReleaseTemporary(temp);
-
     }
-    */
 
     public void SaveRenderTexture(RenderTexture rt, string fileName)
     {
+        GL.Flush();
+
         AsyncGPUReadback.Request(rt, 0, request =>
         {
             if (request.hasError)
@@ -154,38 +121,22 @@ public class PaintManager : MonoBehaviour
             File.WriteAllBytes(path, bytes);
             Destroy(tex);
         });
-
     }
 
     public async Task<Texture2D> LoadTexture(string fileName)
     {
         string path = Path.Combine(Application.persistentDataPath, fileName + ".png");
-
-        if (!File.Exists(path))
-        {
-            Debug.Log($"{fileName} is not exists returning null");
-            return null;
-        }
+        if (!File.Exists(path)) return null;
 
         byte[] bytes = await File.ReadAllBytesAsync(path);
         Texture2D tempTexture = new Texture2D(2, 2);
-
         if (tempTexture.LoadImage(bytes))
             return tempTexture;
-        else
-            return null;
 
+        return null;
     }
 
-    private void Update()
-    {
-        if (Keyboard.current.sKey.wasPressedThisFrame)
-        {
-            SaveRenderTexture(renderTexture, "TeddyBear");
-        }
-    }
-
-    public void Save()
+    private void Save()
     {
         SaveRenderTexture(renderTexture, "TeddyBear");
     }

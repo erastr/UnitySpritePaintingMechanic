@@ -3,7 +3,7 @@ Shader "Custom/Painter"
     Properties
     {
         _MainTex ("Main Texture", 2D) = "white" {}
-        _OriginalTex ("Original (Mask) Texture", 2D) = "white" {} 
+        _OriginalTex ("Original (Mask)", 2D) = "white" {}
         _Mouse ("Mouse UV", Vector) = (0,0,0,0)
         _Color ("Brush Color", Color) = (1,0,0,1)
         _BrushSize ("Brush Size", Float) = 0.05
@@ -15,25 +15,17 @@ Shader "Custom/Painter"
 
     SubShader
     {
+        Tags { "RenderType"="Opaque" "Queue"="Geometry" }
         Cull Off ZWrite Off ZTest Always
-        Blend Off 
 
         Pass
         {
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #include "UnityCG.cginc"
+            #pragma target 3.0
 
-            sampler2D _MainTex;
-            sampler2D _OriginalTex;
-            float4 _Mouse;
-            float4 _Color;
-            float _BrushSize;
-            float _Hardness;
-            float4 _Bounds;
-            float4 _ForbiddenColor;
-            float _Tolerance;
+            #include "UnityCG.cginc"
 
             struct appdata {
                 float4 vertex : POSITION;
@@ -45,6 +37,16 @@ Shader "Custom/Painter"
                 float4 vertex : SV_POSITION;
             };
 
+            sampler2D _MainTex;
+            sampler2D _OriginalTex;
+            float4 _Mouse;
+            float4 _Color;
+            float _BrushSize;
+            float _Hardness;
+            float4 _Bounds;
+            float4 _ForbiddenColor;
+            float _Tolerance;
+
             v2f vert (appdata v) {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
@@ -52,24 +54,25 @@ Shader "Custom/Painter"
                 return o;
             }
 
-            fixed4 frag (v2f i) : SV_Target {
-                fixed4 col = tex2D(_MainTex, i.uv);
-                fixed4 mask = tex2D(_OriginalTex, i.uv); 
+            float4 frag (v2f i) : SV_Target {
+                float4 col = tex2D(_MainTex, i.uv);
+                float4 mask = tex2D(_OriginalTex, i.uv);
 
-                if (i.uv.x < _Bounds.x || i.uv.x > _Bounds.z || 
-                    i.uv.y < _Bounds.y || i.uv.y > _Bounds.w) return col;
+                float withinBounds = step(_Bounds.x, i.uv.x) * step(i.uv.x, _Bounds.z) *
+                                     step(_Bounds.y, i.uv.y) * step(i.uv.y, _Bounds.w);
 
-                float colorDiff = distance(col.rgb, _ForbiddenColor.rgb);
-                if (colorDiff < _Tolerance) return col;
+                float3 diff = col.rgb - _ForbiddenColor.rgb;
+                float colorDiff = length(diff);
+                float isAllowed = step(_Tolerance, colorDiff);
 
                 float dist = distance(i.uv, _Mouse.xy);
                 float edge = 1.0 - smoothstep(_BrushSize * _Hardness, _BrushSize, dist);
                 
-                float paintAmount = edge * mask.a; 
+                float paintInfluence = edge * mask.a * withinBounds * isAllowed;
 
-                fixed3 finalRGB = lerp(col.rgb, _Color.rgb, paintAmount * _Color.a);
+                float3 finalRGB = lerp(col.rgb, _Color.rgb, paintInfluence * _Color.a);
                 
-                return fixed4(finalRGB, mask.a);
+                return float4(finalRGB, mask.a);
             }
             ENDCG
         }
