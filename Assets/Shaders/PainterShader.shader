@@ -3,13 +3,12 @@ Shader "Custom/Painter"
     Properties
     {
         _MainTex ("Main Texture", 2D) = "white" {}
+        _OriginalTex ("Original (Mask) Texture", 2D) = "white" {} 
         _Mouse ("Mouse UV", Vector) = (0,0,0,0)
         _Color ("Brush Color", Color) = (1,0,0,1)
         _BrushSize ("Brush Size", Float) = 0.05
         _Hardness ("Hardness", Float) = 0.8
         _Bounds ("Part Bounds (x,y,z,w)", Vector) = (0,0,1,1)
-        
-        // YENÝ: Yasaklý Renk ve Tolerans
         _ForbiddenColor ("Forbidden Color", Color) = (0,0,0,1)
         _Tolerance ("Color Tolerance", Range(0, 1)) = 0.1
     }
@@ -17,7 +16,7 @@ Shader "Custom/Painter"
     SubShader
     {
         Cull Off ZWrite Off ZTest Always
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend Off 
 
         Pass
         {
@@ -25,6 +24,16 @@ Shader "Custom/Painter"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+
+            sampler2D _MainTex;
+            sampler2D _OriginalTex;
+            float4 _Mouse;
+            float4 _Color;
+            float _BrushSize;
+            float _Hardness;
+            float4 _Bounds;
+            float4 _ForbiddenColor;
+            float _Tolerance;
 
             struct appdata {
                 float4 vertex : POSITION;
@@ -36,15 +45,6 @@ Shader "Custom/Painter"
                 float4 vertex : SV_POSITION;
             };
 
-            sampler2D _MainTex;
-            float4 _Mouse;
-            float4 _Color;
-            float _BrushSize;
-            float _Hardness;
-            float4 _Bounds;
-            float4 _ForbiddenColor;
-            float _Tolerance;
-
             v2f vert (appdata v) {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
@@ -54,33 +54,22 @@ Shader "Custom/Painter"
 
             fixed4 frag (v2f i) : SV_Target {
                 fixed4 col = tex2D(_MainTex, i.uv);
+                fixed4 mask = tex2D(_OriginalTex, i.uv); 
 
-                // 1. SINIR KONTROLÜ
                 if (i.uv.x < _Bounds.x || i.uv.x > _Bounds.z || 
-                    i.uv.y < _Bounds.y || i.uv.y > _Bounds.w) 
-                {
-                    return col;
-                }
+                    i.uv.y < _Bounds.y || i.uv.y > _Bounds.w) return col;
 
-                // 2. RENK KORUMA KONTROLÜ (YENÝ)
-                // Mevcut piksel ile yasaklý renk arasýndaki farký hesapla
                 float colorDiff = distance(col.rgb, _ForbiddenColor.rgb);
-                if (colorDiff < _Tolerance)
-                {
-                    return col; // Eðer renk yasaklýysa fýrçayý görmezden gel
-                }
+                if (colorDiff < _Tolerance) return col;
 
-                // 3. FIRÇA HESABI
                 float dist = distance(i.uv, _Mouse.xy);
-                if (dist > _BrushSize) return col;
+                float edge = 1.0 - smoothstep(_BrushSize * _Hardness, _BrushSize, dist);
+                
+                float paintAmount = edge * mask.a; 
 
-                float edge = smoothstep(_BrushSize, _BrushSize * _Hardness, dist);
+                fixed3 finalRGB = lerp(col.rgb, _Color.rgb, paintAmount * _Color.a);
                 
-                // Boyama iþlemi
-                fixed4 finalCol = lerp(col, _Color, edge);
-                finalCol.a = col.a;
-                
-                return finalCol;
+                return fixed4(finalRGB, mask.a);
             }
             ENDCG
         }

@@ -7,18 +7,19 @@ public class PaintablePart : MonoBehaviour
 
     public SpriteRenderer SpriteRenderer => spriteRenderer;
 
+
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         propBlock = new MaterialPropertyBlock();
-
         UpdateTexture();
     }
 
     public void UpdateTexture()
     {
-        spriteRenderer.GetPropertyBlock(propBlock);
+        spriteRenderer.GetPropertyBlock(propBlock);        
         propBlock.SetTexture("_MainTex", PaintManager.Instance.RenderTexture);
         spriteRenderer.SetPropertyBlock(propBlock);
     }
+
 }

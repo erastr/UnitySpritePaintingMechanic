@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PainterInput : MonoBehaviour
 {
@@ -7,16 +8,16 @@ public class PainterInput : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
         {
             HandleHit(true);
         }
-        else if (Input.GetMouseButton(0) && lockedPart != null)
+        else if (Touchscreen.current.primaryTouch.press.isPressed && lockedPart != null)
         {
             HandleHit(false);
         }
 
-        if (Input.GetMouseButtonUp(0))
+        if (Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
         {
             lockedPart = null;
             lastUV = null;
@@ -25,20 +26,40 @@ public class PainterInput : MonoBehaviour
 
     private void HandleHit(bool isFirstClick)
     {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
+        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Touchscreen.current.position.ReadValue());
 
-        if (hit.collider == null)
+        //RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
+
+        RaycastHit2D[] hits = Physics2D.RaycastAll(mousePos, Vector2.zero);
+
+        if (hits.Length == 0)
             return;
 
-        PaintablePart hitPart = hit.collider.GetComponent<PaintablePart>();
+        RaycastHit2D closestHit = hits[0];
+        int maxOrder = -1;
+
+        foreach (var hit in hits)
+        {
+            var spriteRenderer = hit.collider.GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null && spriteRenderer.sortingOrder>maxOrder)
+            {
+                maxOrder = spriteRenderer.sortingOrder;
+                closestHit = hit;
+            }
+        }
+
+
+        if (closestHit.collider == null)
+            return;
+
+        PaintablePart hitPart = closestHit.collider.GetComponent<PaintablePart>();
         if (hitPart == null)
             return;
 
         if (isFirstClick)
             lockedPart = hitPart;
 
-        Vector2 currentUV = CalculateGlobalUV(hit, lockedPart.SpriteRenderer);
+        Vector2 currentUV = CalculateGlobalUV(closestHit, lockedPart.SpriteRenderer);
 
         if (lastUV.HasValue)
         {
