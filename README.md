@@ -10,7 +10,7 @@ Geleneksel CPU tabanlı yöntemlerin aksine, boyama süreçleri shader seviyesin
 
 ---
 
-## 🌟 Öne Çıkan Özellikler
+## 🌟 Özellikler
 - **GPU Hızlandırmalı İşlem:** Boyama hesaplamaları ekran kartı üzerinde gerçekleştirilir; bu yaklaşım özellikle kaynak tüketimi kritik olan senaryolarda performansa katkı sağlar.
 - **Katmanlı (Layered) Mimari:** Spritesheet tabanlı yapı sayesinde her görsel parça bağımsız olarak ele alınabilir.
 - **Hassas Maskeleme:** Boyama işlemi sırasında fırça darbelerinin komşu katmanlara veya istenmeyen alanlara taşmasını önleyen bir maskeleme sistemi içerir.
